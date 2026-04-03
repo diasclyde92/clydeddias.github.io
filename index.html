@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clyde Dias | Senior Software Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        accent: '#06b6d4',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'gradient': 'gradient 8s ease infinite',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        gradient: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.3);
+        }
+        .skill-tag {
+            transition: all 0.3s ease;
+        }
+        .skill-tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+        }
+        .timeline-line {
+            background: linear-gradient(to bottom, #6366f1, #8b5cf6, #06b6d4);
+        }
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 8s ease-in-out infinite;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .bento-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-card:hover {
+            transform: translateY(-4px) scale(1.02);
+        }
+    </style>
+</head>
+<body class="bg-dark text-gray-100 font-sans antialiased overflow-x-hidden">
+    <!-- Background Effects -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="blob bg-primary w-96 h-96 rounded-full top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="blob bg-secondary w-80 h-80 rounded-full top-1/3 right-0 translate-x-1/2 delay-1000"></div>
+        <div class="blob bg-accent w-72 h-72 rounded-full bottom-0 left-1/3 delay-2000"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-dark border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="font-display font-bold text-2xl gradient-text">CD.</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#about" class="hover:text-primary transition-colors duration-300 text-sm font-medium">About</a>
+                        <a href="#experience" class="hover:text-primary transition-colors duration-300 text-sm font-medium">Experience</a>
+                        <a href="#projects" class="hover:text-primary transition-colors duration-300 text-sm font-medium">Projects</a>
+                        <a href="#skills" class="hover:text-primary transition-colors duration-300 text-sm font-medium">Skills</a>
+                        <a href="#contact" class="bg-primary hover:bg-primary/80 text-white px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:shadow-lg hover:shadow-primary/25">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-dark border-t border-white/5">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/5">About</a>
+                <a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/5">Experience</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/5">Projects</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-white/5">Skills</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-primary">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 animate-slide-up">
+                    <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass text-sm text-primary border border-primary/20">
+                        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                        <span>Available for immediate joining</span>
+                    </div>
+                    <h1 class="font-display text-5xl md:text-7xl font-bold leading-tight">
+                        Hi, I'm <span class="gradient-text">Clyde Dias</span>
+                    </h1>
+                    <h2 class="text-2xl md:text-3xl text-gray-400 font-light">
+                        Senior Software Engineer & Python Specialist
+                    </h2>
+                    <p class="text-lg text-gray-400 max-w-lg leading-relaxed">
+                        9.7+ years of experience building production-grade backend services, ETL pipelines, and AI-powered automation. Passionate about scalable architecture and mentoring teams.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="group relative px-8 py-4 bg-primary rounded-full font-semibold text-white overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-primary/40">
+                            <span class="relative z-10 flex items-center gap-2">
+                                Get in Touch
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                            </span>
+                            <div class="absolute inset-0 bg-gradient-to-r from-secondary to-accent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </a>
+                        <a href="#projects" class="px-8 py-4 rounded-full font-semibold border border-white/20 hover:bg-white/5 transition-all duration-300 flex items-center gap-2">
+                            View Projects
+                            <i data-lucide="briefcase" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-6 pt-4">
+                        <a href="https://github.com" target="_blank" class="text-gray-400 hover:text-white transition-colors hover:scale-110 transform">
+                            <i data-lucide="github" class="w-6 h-6"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="text-gray-400 hover:text-white transition-colors hover:scale-110 transform">
+                            <i data-lucide="linkedin" class="w-6 h-6"></i>
+                        </a>
+                        <a href="mailto:diasclyde92@gmail.com" class="text-gray-400 hover:text-white transition-colors hover:scale-110 transform">
+                            <i data-lucide="mail" class="w-6 h-6"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="relative hidden lg:block">
+                    <div class="relative w-full aspect-square max-w-md mx-auto">
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary via-secondary to-accent rounded-3xl rotate-6 opacity-20 blur-xl"></div>
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary via-secondary to-accent rounded-3xl -rotate-3 opacity-20 blur-xl"></div>
+                        <div class="relative bg-gray-800 rounded-3xl p-8 border border-white/10 shadow-2xl">
+                            <div class="space-y-6">
+                                <div class="flex items-center gap-4">
+                                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-2xl font-bold text-white font-display">
+                                        CD
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-lg">Senior Python Developer</div>
+                                        <div class="text-gray-400 text-sm">9.7+ Years Experience</div>
+                                    </div>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-3 text-sm">
+                                        <i data-lucide="map-pin" class="w-4 h-4 text-primary"></i>
+                                        <span>Goa, India</span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-sm">
+                                        <i data-lucide="calendar" class="w-4 h-4 text-primary"></i>
+                                        <span>DOB: 9th January 1992</span>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-sm">
+                                        <i data-lucide="phone" class="w-4 h-4 text-primary"></i>
+                                        <span>+91 9881178336</span>
+                                    </div>
+                                </div>
+                                <div class="pt-4 border-t border-white/10">
+                                    <div class="text-xs text-gray-500 uppercase tracking-wider mb-3">Core Expertise</div>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 rounded-full bg-primary/20 text-primary text-xs">Python</span>
+                                        <span class="px-3 py-1 rounded-full bg-secondary/20 text-secondary text-xs">FastAPI</span>
+                                        <span class="px-3 py-1 rounded-full bg-accent/20 text-accent text-xs">ETL</span>
+                                        <span class="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs">AI/LLM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-gray-500"></i>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 border-y border-white/5 bg-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center reveal">
+                    <div class="text-4xl md:text-5xl font-bold gradient-text font-display mb-2">9.7+</div>
+                    <div class="text-gray-400 text-sm uppercase tracking-wider">Years Experience</div>
+                </div>
+                <div class="text-center reveal">
+                    <div class="text-4xl md:text-5xl font-bold gradient-text font-display mb-2">7.5</div>
+                    <div class="text-gray-400 text-sm uppercase tracking-wider">Years Python</div>
+                </div>
+                <div class="text-center reveal">
+                    <div class="text-4xl md:text-5xl font-bold gradient-text font-display mb-2">95%</div>
+                    <div class="text-gray-400 text-sm uppercase tracking-wider">Manual Effort Reduced</div>
+                </div>
+                <div class="text-center reveal">
+                    <div class="text-4xl md:text-5xl font-bold gradient-text font-display mb-2">300+</div>
+                    <div class="text-gray-400 text-sm uppercase tracking-wider">Column Mappings</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-1 reveal">
+                    <h2 class="font-display text-4xl font-bold mb-4">About Me</h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary rounded-full"></div>
+                </div>
+                <div class="lg:col-span-2 space-y-6 reveal">
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        I'm a software engineer with <span class="text-primary font-semibold">7.5 years of hands-on Python experience</span> building production backend services with FastAPI, Django, and Flask. I specialize in designing RESTful APIs, ETL pipelines, and data integrations using MySQL, PostgreSQL, and MongoDB.
+                    </p>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        My expertise extends beyond traditional backend development into <span class="text-secondary font-semibold">AI-powered automation</span> using OpenAI APIs, prompt engineering, and LLM-powered workflows. I've implemented resilient automation systems with incremental loading, upsert logic, and query optimizations that have reduced manual reporting efforts by 95%.
+                    </p>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        As a collaborative leader, I direct software design, mentor junior engineers, and partner with product and operations teams to deliver scalable, maintainable solutions that drive business value.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 bg-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Work Experience</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">A journey through my professional career, showcasing growth from Junior Engineer to Senior Software Engineer.</p>
+            </div>
+
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 timeline-line rounded-full"></div>
+
+                <!-- Experience Items -->
+                <div class="space-y-12">
+                    <!-- Unified Infotech -->
+                    <div class="relative reveal">
+                        <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 -translate-y-4">
+                            <div class="w-4 h-4 rounded-full bg-primary border-4 border-dark shadow-lg shadow-primary/50"></div>
+                        </div>
+                        <div class="md:grid md:grid-cols-2 md:gap-8 items-center">
+                            <div class="md:text-right mb-4 md:mb-0">
+                                <div class="glass rounded-2xl p-6 hover-lift border border-white/10">
+                                    <h3 class="text-xl font-bold text-white mb-1">Senior Software Engineer</h3>
+                                    <p class="text-primary font-semibold mb-2">Unified Infotech</p>
+                                    <p class="text-gray-400 text-sm mb-4">Sep 2025 - March 2026</p>
+                                    <ul class="text-gray-300 text-sm space-y-2">
+                                        <li class="flex items-start gap-2 md:flex-row-reverse">
+                                            <i data-lucide="check-circle" class="w-4 h-4 text-primary mt-0.5 flex-shrink-0"></i>
+                                            <span>Led backend architecture decisions and API design</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="hidden md:block"></div>
+                        </div>
+                    </div>
+
+                    <!-- NetSmartz -->
+                    <div class="relative reveal">
+                        <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 -translate-y-4">
+                            <div class="w-4 h-4 rounded-full bg-secondary border-4 border-dark shadow-lg shadow-secondary/50"></div>
+                        </div>
+                        <div class="md:grid md:grid-cols-2 md:gap-8 items-center">
+                            <div class="hidden md:block"></div>
+                            <div class="mb-4 md:mb-0">
+                                <div class="glass rounded-2xl p-6 hover-lift border border-white/10">
+                                    <h3 class="text-xl font-bold text-white mb-1">Senior Software Engineer</h3>
+                                    <p class="text-secondary font-semibold mb-2">NetSmartz</p>
+                                    <p class="text-gray-400 text-sm mb-4">June 2021 - August 2025</p>
+                                    <ul class="text-gray-300 text-sm space-y-2">
+                                        <li class="flex items-start gap-2">
+                                            <i data-lucide="check-circle" class="w-4 h-4 text-secondary mt-0.5 flex-shrink-0"></i>
+                                            <span>Directed software design for backend services and API integrations</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i data-lucide="check-circle" class="w-4 h-4 text-secondary mt-0.5 flex-shrink-0"></i>
+                                            <span>Optimized database queries and API contracts for performance</span>
+                                        </li>
+                                        <li class="flex items-start gap-2">
+                                            <i data-lucide="check-circle" class="w-4 h-4 text-secondary mt-0.5 flex-shrink-0"></i>
+                                            <span>Mentored junior engineers and conducted code reviews</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Online Productivity Solutions -->
+                    <div class="relative reveal">
+                        <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 -translate-y-4">
+                            <div class="w-4 h-4 rounded-full bg-accent border-4 border-dark shadow-lg shadow-accent/50"></div>
+                        </div>
+                        <div class="md:grid md:grid-cols-2 md:gap-8 items-center">
+                            <div class="md:text-right mb-4 md:mb-0">
+                                <div class="glass rounded-2xl p-6 hover-lift border border-white/10">
+                                    <h3 class="text-xl font-bold text-white mb-1">Senior Software Engineer</h3>
+                                    <p class="text-accent font-semibold mb-2">Online Productivity Solutions Pvt Ltd</p>
+                                    <p class="text-gray-400 text-sm mb-4">June 2016 - May 2021</p>
+                                    <ul class="text-gray-300 text-sm space-y-2">
+                                        <li class="flex items-start gap-2 md:flex-row-reverse">
+                                            <i data-lucide="check-circle" class="w-4 h-4 text-accent mt-0.5 flex-shrink-0"></i>
+                                            <span>Built scalable web applications and RESTful APIs</span>
+                                        </li>
+                                        <li class="flex items-start gap-2 md:flex-row-reverse">
+                                            <i data-lucide="check-circle" class="w-4 h-4 text-accent mt-0.5 flex-shrink-0"></i>
+                                            <span>Implemented database architectures and optimizations</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="hidden md:block"></div>
+                        </div>
+                    </div>
+
+                    <!-- Internship -->
+                    <div class="relative reveal">
+                        <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 -translate-y-4">
+                            <div class="w-4 h-4 rounded-full bg-gray-500 border-4 border-dark"></div>
+                        </div>
+                        <div class="md:grid md:grid-cols-2 md:gap-8 items-center">
+                            <div class="hidden md:block"></div>
+                            <div class="mb-4 md:mb-0">
+                                <div class="glass rounded-2xl p-6 hover-lift border border-white/10">
+                                    <h3 class="text-xl font-bold text-white mb-1">Junior Engineer (Internship)</h3>
+                                    <p class="text-gray-400 font-semibold mb-2">Anant Infomedia, Goa</p>
+                                    <p class="text-gray-400 text-sm mb-4">Jan 2016 - June 2016</p>
+                                    <ul class="text-gray-300 text-sm space-y-2">
+                                        <li class="flex items-start gap-2">
+                                            <i data-lucide="check-circle" class="w-4 h-4 text-gray-400 mt-0.5 flex-shrink-0"></i>
+                                            <span>Website maintenance using core PHP and new functionality development</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Featured Projects</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Showcasing complex ETL pipelines, automation systems, and AI-powered solutions I've architected.</p>
+            </div>
+
+            <!-- Bento Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1: PyVot -->
+                <div class="lg:col-span-2 glass rounded-3xl p-8 bento-card border border-white/10 group reveal">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                            <i data-lucide="database" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs font-medium">Production</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-primary transition-colors">PyVot - ETL Pipeline System</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Built automated ETL pipelines for dashboard data extraction with incremental loading and upsert logic. Implemented resilient automation for sales, ads, payouts, and operational metrics with 95% reduction in manual reporting effort.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 rounded-lg bg-white/5 text-xs text-gray-300 border border-white/10">Python</span>
+                        <span class="px-3 py-1 rounded-lg bg-white/5 text-xs text-gray-300 border border-white/10">Selenium</span>
+                        <span class="px-3 py-1 rounded-lg bg-white/5 text-xs text-gray-300 border border-white/10">Pandas</span>
+                        <span class="px-3 py-1 rounded-lg bg-white/5 text-xs text-gray-300 border border-white/10">PostgreSQL</span>
+                        <span class="px-3 py-1 rounded-lg bg-white/5 text-xs text-gray-300 border border-white/10">GitHub Actions</span>
+                        <span class="px-3 py-1 rounded-lg bg-white/5 text-xs text-gray-300 border border-white/10">OpenAI API</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-gray-500">
+                        <span class="flex items-center gap-1">
+                            <i data-lucide="trending-down" class="w-4 h-4 text-green-400"></i>
+                            95% manual effort reduced
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <i data-lucide="clock" class="w-4 h-4 text-primary"></i>
+                            Multi-account scheduling
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Project 2: LLP Scraping -->
+                <div class="glass rounded-3xl p-8 bento-card border border-white/10 group reveal">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-secondary to-accent flex items-center justify-center">
+                            <i data-lucide="file-spreadsheet" class="w-6 h-6 text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-secondary transition-colors">LLP Data Pipeline</h3>
+                    <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                        Daily and master ETL pipelines with 300+ column mapping, schema validation, and dual-database sync architecture.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-gray-300">MySQL</span>
+                        <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-gray-300">PostgreSQL</span>
+                        <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-gray-300">SQLAlchemy</span>
+                    </div>
+                    <div class="pt-4 border-t border-white/10">
+                        <div class="text-xs text-gray-500 uppercase tracking-wider mb-2">Key Features</div>
+                        <ul class="text-sm text-gray-400 space-y-1">
+                            <li>• NULL-safe casting</li>
+                            <li>• Automated Excel exports</li>
+                            <li>• HTML email alerts</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Project 3: Migration -->
+                <div class="glass rounded-3xl p-8 bento-card border border-white/10 group reveal">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-accent to-primary flex items-center justify-center">
+                            <i data-lucide="arrow-left-right" class="w-6 h-6 text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-accent transition-colors">Database Migration</h3>
+                    <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                        Migrated legacy PostgreSQL to MongoDB with optimized document-model queries and Flask RESTful APIs.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-gray-300">MongoDB</span>
+                        <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-gray-300">Flask</span>
+                        <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-gray-300">JWT Auth</span>
+                    </div>
+                    <div class="pt-4 border-t border-white/10">
+                        <div class="text-xs text-gray-500 uppercase tracking-wider mb-2">Legacy Stack</div>
+                        <p class="text-sm text-gray-400">ASP Classic → Python/Flask</p>
+                    </div>
+                </div>
+
+                <!-- Project 4: Zoom Integration -->
+                <div class="glass rounded-3xl p-8 bento-card border border-white/10 group reveal">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                            <i data-lucide="video" class="w-6 h-6 text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-blue-400 transition-colors">Zoom LMS Integration</h3>
+                    <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                        Third-party Zoom integration for education platform with meeting scheduling, timezone handling, and automated CRON jobs for recording management.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-gray-300">Zoom API</span>
+                        <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-gray-300">CRON</span>
+                        <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-gray-300">Timezone</span>
+                    </div>
+                </div>
+
+                <!-- Project 5: Healthcare -->
+                <div class="glass rounded-3xl p-8 bento-card border border-white/10 group reveal">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-500 to-pink-500 flex items-center justify-center">
+                            <i data-lucide="heart-pulse" class="w-6 h-6 text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-red-400 transition-colors">Sangath Healthcare</h3>
+                    <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                        Healthcare domain application with inventory calculation, data pruning CRON jobs, and query optimizations.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-gray-300">Healthcare</span>
+                        <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-gray-300">Inventory</span>
+                        <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-gray-300">Optimization</span>
+                    </div>
+                </div>
+
+                <!-- Project 6: AWS Data -->
+                <div class="glass rounded-3xl p-8 bento-card border border-white/10 group reveal">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 to-yellow-500 flex items-center justify-center">
+                            <i data-lucide="cloud" class="w-6 h-6 text-white"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-orange-400 transition-colors">AWS Data Management</h3>
+                    <p class="text-gray-400 mb-4 text-sm leading-relaxed">
+                        Cloud-based data management with S3 storage, IAM security, CloudWatch monitoring, and React JS frontend integration.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-gray-300">AWS S3</span>
+                        <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-gray-300">IAM</span>
+                        <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-gray-300">CloudWatch</span>
+                        <span class="px-2 py-1 rounded-lg bg-white/5 text-xs text-gray-300">React</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-white/5 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Technical Expertise</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Comprehensive skill set spanning backend development, data engineering, and AI integration.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Languages & Frameworks -->
+                <div class="glass rounded-2xl p-6 border border-white/10 reveal">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
+                            <i data-lucide="code-2" class="w-5 h-5 text-primary"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">Languages & Frameworks</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/20 text-sm font-medium cursor-default">Python</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/20 text-sm font-medium cursor-default">FastAPI</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/20 text-sm font-medium cursor-default">Django</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/20 text-sm font-medium cursor-default">Flask</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-white/5 text-gray-300 border border-white/10 text-sm cursor-default">PHP</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-white/5 text-gray-300 border border-white/10 text-sm cursor-default">CodeIgniter</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-white/5 text-gray-300 border border-white/10 text-sm cursor-default">React JS</span>
+                    </div>
+                </div>
+
+                <!-- Databases -->
+                <div class="glass rounded-2xl p-6 border border-white/10 reveal">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-secondary/20 flex items-center justify-center">
+                            <i data-lucide="database" class="w-5 h-5 text-secondary"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">Databases & ORM</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-4 py-2 rounded-full bg-secondary/10 text-secondary border border-secondary/20 text-sm font-medium cursor-default">PostgreSQL</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-secondary/10 text-secondary border border-secondary/20 text-sm font-medium cursor-default">MySQL</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-secondary/10 text-secondary border border-secondary/20 text-sm font-medium cursor-default">MongoDB</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-secondary/10 text-secondary border border-secondary/20 text-sm font-medium cursor-default">SQLAlchemy</span>
+                    </div>
+                </div>
+
+                <!-- Data & Automation -->
+                <div class="glass rounded-2xl p-6 border border-white/10 reveal">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center">
+                            <i data-lucide="workflow" class="w-5 h-5 text-accent"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">Data & Automation</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/20 text-sm font-medium cursor-default">Pandas</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/20 text-sm font-medium cursor-default">ETL Pipelines</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/20 text-sm font-medium cursor-default">Selenium</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-accent/10 text-accent border border-accent/20 text-sm font-medium cursor-default">CRON Jobs</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-green-500/10 text-green-400 border border-green-500/20 text-sm font-medium cursor-default">OpenAI API</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-green-500/10 text-green-400 border border-green-500/20 text-sm font-medium cursor-default">LLM Integration</span>
+                    </div>
+                </div>
+
+                <!-- APIs & Integration -->
+                <div class="glass rounded-2xl p-6 border border-white/10 reveal">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center">
+                            <i data-lucide="plug" class="w-5 h-5 text-orange-400"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">APIs & Integration</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-4 py-2 rounded-full bg-orange-500/10 text-orange-400 border border-orange-500/20 text-sm font-medium cursor-default">RESTful APIs</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-orange-500/10 text-orange-400 border border-orange-500/20 text-sm font-medium cursor-default">Swagger/OpenAPI</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-orange-500/10 text-orange-400 border border-orange-500/20 text-sm font-medium cursor-default">JWT Authentication</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-orange-500/10 text-orange-400 border border-orange-500/20 text-sm font-medium cursor-default">Zoom API</span>
+                    </div>
+                </div>
+
+                <!-- Infrastructure -->
+                <div class="glass rounded-2xl p-6 border border-white/10 reveal">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-pink-500/20 flex items-center justify-center">
+                            <i data-lucide="server" class="w-5 h-5 text-pink-400"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">Tooling & Infrastructure</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-4 py-2 rounded-full bg-pink-500/10 text-pink-400 border border-pink-500/20 text-sm font-medium cursor-default">Git</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-pink-500/10 text-pink-400 border border-pink-500/20 text-sm font-medium cursor-default">AWS (S3, IAM)</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-pink-500/10 text-pink-400 border border-pink-500/20 text-sm font-medium cursor-default">CloudWatch</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-pink-500/10 text-pink-400 border border-pink-500/20 text-sm font-medium cursor-default">GitHub Actions</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-pink-500/10 text-pink-400 border border-pink-500/20 text-sm font-medium cursor-default">Jenkins</span>
+                    </div>
+                </div>
+
+                <!-- Reporting -->
+                <div class="glass rounded-2xl p-6 border border-white/10 reveal">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-yellow-500/20 flex items-center justify-center">
+                            <i data-lucide="file-text" class="w-5 h-5 text-yellow-400"></i>
+                        </div>
+                        <h3 class="font-bold text-lg">Reporting & Export</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="skill-tag px-4 py-2 rounded-full bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 text-sm font-medium cursor-default">XlsxWriter</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 text-sm font-medium cursor-default">xlrd</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 text-sm font-medium cursor-default">PDF Generation</span>
+                        <span class="skill-tag px-4 py-2 rounded-full bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 text-sm font-medium cursor-default">Structured Logging</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Education</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="glass rounded-2xl p-8 border border-white/10 hover-lift reveal">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
+                            <i data-lucide="graduation-cap" class="w-6 h-6 text-primary"></i>
+                        </div>
+                        <span class="text-gray-500 text-sm">2013 - 2016</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Masters in Computer Applications (M.C.A.)</h3>
+                    <p class="text-primary font-medium mb-2">Goa University</p>
+                    <p class="text-gray-400 text-sm">Above 85% attendance</p>
+                </div>
+                <div class="glass rounded-2xl p-8 border border-white/10 hover-lift reveal">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center">
+                            <i data-lucide="award" class="w-6 h-6 text-secondary"></i>
+                        </div>
+                        <span class="text-gray-500 text-sm">2010 - 2013</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Bachelor of Computer Applications (B.C.A.)</h3>
+                    <p class="text-secondary font-medium mb-2">Rosary College of Arts and Commerce</p>
+                    <p class="text-gray-400 text-sm">Above 85% attendance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-white/5 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Let's Work Together</h2>
+                <p class="text-gray-400 text-lg mb-12 max-w-2xl mx-auto">
+                    I'm currently available for immediate joining. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-6 mb-12">
+                    <a href="mailto:diasclyde92@gmail.com" class="glass rounded-2xl p-6 border border-white/10 hover:border-primary/50 transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="mail" class="w-6 h-6 text-primary"></i>
+                        </div>
+                        <h3 class="font-semibold mb-1">Email</h3>
+                        <p class="text-gray-400 text-sm">diasclyde92@gmail.com</p>
+                    </a>
+                    <a href="tel:+919881178336" class="glass rounded-2xl p-6 border border-white/10 hover:border-secondary/50 transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-xl bg-secondary/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="phone" class="w-6 h-6 text-secondary"></i>
+                        </div>
+                        <h3 class="font-semibold mb-1">Phone</h3>
+                        <p class="text-gray-400 text-sm">+91 9881178336</p>
+                    </a>
+                    <div class="glass rounded-2xl p-6 border border-white/10 hover:border-accent/50 transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-accent"></i>
+                        </div>
+                        <h3 class="font-semibold mb-1">Location</h3>
+                        <p class="text-gray-400 text-sm">Goa, India</p>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4">
+                    <a href="https://linkedin.com" target="_blank" class="w-12 h-12 rounded-full glass flex items-center justify-center border border-white/10 hover:border-primary/50 hover:text-primary transition-all duration-300">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://github.com" target="_blank" class="w-12 h-12 rounded-full glass flex items-center justify-center border border-white/10 hover:border-primary/50 hover:text-primary transition-all duration-300">
+                        <i data-lucide="github" class="w-5 h-5"></i>
+                    </a>
+                    <a href="mailto:diasclyde92@gmail.com" class="w-12 h-12 rounded-full glass flex items-center justify-center border border-white/10 hover:border-primary/50 hover:text-primary transition-all duration-300">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-white/5 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-xl gradient-text">CD.</span>
+                <span class="text-gray-500 text-sm">© 2026 Clyde Dias. All rights reserved.</span>
+            </div>
+            <div class="flex items-center gap-6 text-sm text-gray-500">
+                <span>Built with passion</span>
+                <span class="w-1 h-1 rounded-full bg-gray-600"></span>
+                <span>Available for hire</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-lg');
+                nav.classList.add('bg-dark/95');
+            } else {
+                nav.classList.remove('shadow-lg');
+                nav.classList.remove('bg-dark/95');
+            }
+        });
+
+        // Add parallax effect to blobs
+        document.addEventListener('mousemove', (e) => {
+            const blobs = document.querySelectorAll('.blob');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            blobs.forEach((blob, index) => {
+                const speed = (index + 1) * 20;
+                const xOffset = (0.5 - x) * speed;
+                const yOffset = (0.5 - y) * speed;
+                blob.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
